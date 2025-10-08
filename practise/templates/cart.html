@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Cart - Food Ordering{% endblock %}
+
+{% block content %}
+  <h2>Your Cart</h2>
+  {% if items %}
+    <form method="post" action="{{ url_for('update_cart') }}">
+      <table>
+        <thead><tr><th>Item</th><th>Price</th><th>Qty</th><th>Subtotal</th></tr></thead>
+        <tbody>
+          {% for it in items %}
+            <tr>
+              <td>{{ it.name }}</td>
+              <td>${{ '%.2f'|format(it.price) }}</td>
+              <td><input type="number" name="qty_{{ it.id }}" value="{{ it.qty }}" min="0"></td>
+              <td>${{ '%.2f'|format(it.subtotal) }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p>Total: <strong>${{ '%.2f'|format(total) }}</strong></p>
+      <p>
+        <button type="submit">Update Cart</button>
+        <a class="button" href="{{ url_for('checkout') }}">Checkout</a>
+      </p>
+    </form>
+  {% else %}
+    <p>Your cart is empty.</p>
+  {% endif %}
+{% endblock %}

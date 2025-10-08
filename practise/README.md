@@ -1,0 +1,13 @@
+# Simple Food Ordering Flask App
+
+Lightweight example app to demonstrate a menu, cart, and checkout flow using Flask.
+
+Quick start (Windows PowerShell):
+
+```powershell
+python -m venv .venv; .\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python app.py
+```
+
+Open http://127.0.0.1:5000 in your browser.

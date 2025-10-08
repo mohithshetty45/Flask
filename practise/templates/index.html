@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Food Ordering{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="slide" style="background-image: url({{ url_for('static', filename='images/margherita.svg') }})"></div>
+    <div class="slide" style="background-image: url({{ url_for('static', filename='images/pepperoni.svg') }})"></div>
+    <div class="slide" style="background-image: url({{ url_for('static', filename='images/burger.svg') }})"></div>
+    <div class="hero-overlay">
+      <h2>SHETTY'KITCHEN</h2>
+      <p>Order tasty food delivered to your door.</p>
+      <p><a class="button" href="{{ url_for('menu') }}">See Menu</a></p>
+    </div>
+  </section>
+{% endblock %}

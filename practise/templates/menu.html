@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Menu - Food Ordering{% endblock %}
+
+{% block content %}
+  <h2>Menu</h2>
+  <ul class="menu-list">
+    {% for item in menu %}
+      <li>
+        <div class="card-media">
+          <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.name }}"/>
+        </div>
+        <div class="card-body">
+          <h3>{{ item.name }} <span class="menu-price">${{ '%.2f'|format(item.price) }}</span></h3>
+          <p>{{ item.desc }}</p>
+          <form method="post" action="{{ url_for('add_to_cart') }}">
+            <input type="hidden" name="item_id" value="{{ item.id }}">
+            <label>Qty <input type="number" name="quantity" value="1" min="1"></label>
+            <button type="submit">Add to cart</button>
+          </form>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+{% endblock %}
